@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luana Guimarães</title>
-<meta name="description" content="Links da Luana Guimarães, criadora UGC e designer: portfólio, Instagram e TikTok.">
-<meta name="theme-color" content="#FDF8E1">
+<meta name="description" content="Links da Luana Guimarães, criadora UGC e designer: portfólio, portfólio personalizado para creators, Instagram e TikTok.">
+<meta name="theme-color" content="#3B2028">
 <!-- PRÉVIA DO LINK: é o que aparece quando alguém manda o link no WhatsApp, Instagram, e-mail etc. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Luana Guimarães">
@@ -16,204 +16,120 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Luana Guimarães, criadora UGC, com o crachá do portfólio">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://luanaguimaraes.com.br/links/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400..900;1,400..900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../cracha.webp?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="luana.jpg">
 <!-- conta a visita no painel (mesmo esquema do portfólio) -->
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script defer src="../js/banco.js"></script>
 <script defer src="../js/site-banco.js"></script>
 <style>
-  :root {
-    --fundo: #FDF8E1; --tinta: #2B2B2B; --tinta-suave: #555050;
-    --rosa: #C72D67; --rosa-escuro: #A3204F; --rosa-claro: #EA70A5; --azul-claro: #CFDFFC; --estrela: #A9C1F3; --branco: #FFFFFF;
-    --degrade: linear-gradient(120deg, #C72D67 0%, #EA70A5 100%);
-    --serif: "Mulish", "Trebuchet MS", sans-serif;
-    --sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  :root{
+    --vinho:#3B2028; --vinho2:#4B2A34; --vinho3:#5C3541;
+    --rosa:#DE3F80; --rosa-esc:#C72D67; --rosa-cl:#F2B6CF;
+    --creme:#FEF8E7; --papel:#FFFDF7; --tinta:#2B2B2B;
+    --grad:linear-gradient(90deg,#C72D67,#EA70A5);
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh; min-height: 100dvh; color: var(--tinta); font: 16px/1.5 var(--sans);
-    background: var(--fundo) radial-gradient(rgba(199, 45, 103, .13) 1.2px, transparent 1.4px) 0 0 / 22px 22px;
-    display: flex; justify-content: center; align-items: flex-start; padding: 16px 16px 32px; overflow-x: hidden;
-  }
-  :focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; border-radius: 6px; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--vinho)}
+  body{min-height:100vh;min-height:100dvh;font:16px/1.5 Mulish,system-ui,sans-serif;color:#fff;overflow-x:hidden;
+    background:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/30px 30px,
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/30px 30px,
+      radial-gradient(120% 70% at 50% 0%,var(--vinho3) 0%,var(--vinho) 60%);
+    display:flex;justify-content:center;padding:18px 18px 34px;position:relative}
+  /* luz clarinha que segue o dedo / o mouse por cima da grade */
+  .luz{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(300px circle at var(--x,50%) var(--y,30%),rgba(242,182,207,.16),transparent 70%)}
+  :focus-visible{outline:3px solid var(--rosa-cl);outline-offset:3px;border-radius:8px}
+  main{position:relative;z-index:1;width:100%;max-width:440px;text-align:center}
 
-  /* janela, no estilo do card da tabela de investimentos do portfólio */
-  .janela {
-    width: 100%; max-width: 460px; border-radius: 22px; overflow: hidden;
-    background: linear-gradient(180deg, #FFFBF0 0%, #FFF3F7 100%);
-    border: 1px solid rgba(43, 43, 43, .07); box-shadow: 0 40px 80px -40px rgba(20, 17, 13, .35);
-  }
-  .barra { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 12px 16px;
-    border-bottom: 1px solid rgba(43, 43, 43, .08); background: linear-gradient(180deg, #FFF0F6, #FFE6F0); }
-  .barra .estrela { width: 26px; height: 26px; flex-shrink: 0; color: var(--estrela); transform: rotate(-12deg); }
-  .estrela path { fill: currentColor; }
-  .barra-nome { flex: 1; min-width: 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--tinta-suave); letter-spacing: .02em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .idioma { flex-shrink: 0; border: 1px solid rgba(43, 43, 43, .16); background: transparent; color: var(--tinta-suave); border-radius: 999px;
-    font: 700 11px var(--sans); letter-spacing: .08em; padding: 5px 10px; cursor: pointer; transition: background .2s, color .2s; }
-  .idioma:hover { background: var(--azul-claro); color: var(--tinta); }
+  .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .marca{font:400 22px/1 "Instrument Serif",serif;letter-spacing:-.01em;color:#fff;text-decoration:none}
+  .marca em{color:var(--rosa-cl)}
+  .idioma{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:99px;font:800 11px Mulish,sans-serif;letter-spacing:.1em;padding:6px 12px;cursor:pointer}
+  .idioma:hover{background:rgba(255,255,255,.1)}
 
-  .corpo { position: relative; padding: 0 clamp(18px, 6vw, 34px) 30px; text-align: center; }
+  /* moldura retangular da foto + cartões flutuando */
+  .foto-area{position:relative;width:min(230px,58vw);margin:0 auto 30px;aspect-ratio:4/5}
+  .foto-area .fundo{position:absolute;inset:0;border-radius:22px;background:var(--rosa-cl);transform:rotate(6deg) translate(8px,6px)}
+  .foto-area .foto{position:absolute;inset:0;border-radius:22px;overflow:hidden;border:8px solid var(--creme);transform:rotate(-2deg);box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+  .foto-area .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+  .flut{position:absolute;display:flex;align-items:center;gap:8px;background:var(--papel);color:var(--tinta);border-radius:14px;padding:7px 12px 7px 7px;text-align:left;
+    box-shadow:0 16px 30px -14px rgba(0,0,0,.55);opacity:0;animation:aparece .5s cubic-bezier(.2,.9,.3,1.3) forwards,flutua 4.5s ease-in-out infinite;white-space:nowrap}
+  .flut i{width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none;color:#fff;font-style:normal;font-size:13px;font-weight:900}
+  .flut b{display:block;font-size:12.5px;font-weight:900;line-height:1.1;color:var(--vinho)}
+  .flut small{display:block;font-size:10.5px;color:#6B6466;line-height:1.2}
+  .flut.f1{left:-30%;top:10%;rotate:-4deg;animation-delay:.5s,1s}
+  .flut.f2{right:-32%;top:44%;rotate:3deg;animation-delay:.75s,1.8s}
+  .flut.f3{left:-24%;bottom:2%;rotate:-2deg;animation-delay:1s,2.6s}
+  @keyframes aparece{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+  @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  @media (max-width:380px){.flut{padding:5px 9px 5px 5px;gap:6px}.flut i{width:22px;height:22px;font-size:11px}.flut b{font-size:11.5px}.flut small{font-size:9.5px}
+    .flut.f1{left:-22%}.flut.f2{right:-24%}.flut.f3{left:-18%}}
 
-  /* ===== CRACHÁ (o mesmo do portfólio, recortado da foto cracha.webp de 1847 x 2000 px) ===== */
-  .cracha-area { display: flex; justify-content: center; margin-top: calc(-1 * min(96px, 26vw)); } /* o cordão sai de baixo da barra */
-  .cracha-entrada { width: min(172px, 46vw); transform-origin: 50.6% 0; will-change: transform; }
-  .cracha-entrada.esperando { visibility: hidden; }
-  .cracha { width: 100%; transform-origin: 50.6% 0; will-change: transform; }
-  .cracha-cordao { aspect-ratio: 735 / 634; background: url("../cracha.webp?v=4") 47.842% 0 / 251.29% auto no-repeat; }
-  /* cartão do crachá: só a foto, sem virar e sem brilho por cima */
-  .cracha-cartao { position: relative; display: block; width: 100%; aspect-ratio: 735 / 1101; margin-top: -1px; border-radius: 8.44% / 5.63%; }
-  .cracha-frente {
-    position: absolute; inset: 0; border-radius: 8.44% / 5.63%;
-    background: url("../cracha.webp?v=4") 47.842% 70.523% / 251.29% auto no-repeat; background-color: #F6F6F6;
-    filter: drop-shadow(0 1px 1.5px rgba(20, 17, 13, .10)) drop-shadow(0 16px 26px rgba(20, 17, 13, .13));
-  }
-  .cracha-gancho {
-    position: absolute; top: 0; left: 42.721%; width: 16.871%; aspect-ratio: 124 / 150; z-index: 2; pointer-events: none;
-    background: url("../cracha.webp?v=4") 49.100% 34.270% / 1489.52% auto no-repeat;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
-    mix-blend-mode: multiply; filter: brightness(1.045);
-  }
-  /* ===== ETIQUETAS EM VOLTA DO CRACHÁ ===== */
-  .cracha-area { position: relative; margin-left: calc(-1 * clamp(18px, 6vw, 34px)); margin-right: calc(-1 * clamp(18px, 6vw, 34px)); }
-  .etiquetas { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; z-index: 2; }
-  .etiqueta {
-    position: absolute; display: flex; align-items: center; gap: 8px; padding: 7px 12px 7px 7px; border-radius: 12px;
-    background: var(--degrade); color: #FFF8FB; text-align: left; box-shadow: 0 14px 24px -14px rgba(163, 32, 79, .75);
-    opacity: 0; animation: aparecer .5s cubic-bezier(.2, .9, .3, 1.3) forwards, flutuar 4.5s ease-in-out infinite;
-  }
-  .etiqueta .bolinha { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #FFF8FB; display: grid; place-items: center; }
-  .etiqueta .bolinha svg { width: 16px; height: 16px; color: var(--rosa); }
-  .etiqueta .bolinha path { fill: currentColor; }
-  .etiqueta strong { display: block; font: 800 13px/1.1 var(--serif); letter-spacing: -.01em; }
-  .etiqueta small { display: block; font-size: 10.5px; line-height: 1.2; opacity: .92; white-space: nowrap; }
-  /* posições medidas a partir da altura do cartão (--h), para não cobrir o rosto nem o nome em nenhum tamanho de tela */
-  /* --cw: largura do crachá. As etiquetas ficam encostadas nele (entram um pouco por cima da borda)
-     e nunca chegam a menos de 12px da beirada da janela */
-  .cracha-area { --cw: min(172px, 46vw); --h: calc(var(--cw) * 1.498); --perto: max(12px, calc(50% - var(--cw) / 2 - 68px)); }
-  .etiqueta.e1 { left: var(--perto); bottom: calc(var(--h) * .83); transform: rotate(-4deg); animation-delay: 1.1s, 1.6s; }
-  .etiqueta.e2 { right: var(--perto); bottom: calc(var(--h) * .60 - 50px); transform: rotate(3deg); animation-delay: 1.35s, 2.4s; }
-  .etiqueta.e3 { left: var(--perto); bottom: calc(var(--h) * .26); transform: rotate(-2deg); animation-delay: 1.6s, 3.1s; }
-  @keyframes aparecer { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
-  @keyframes flutuar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
-  @media (prefers-reduced-motion: reduce) { .etiqueta { opacity: 1; } }
-  /* celulares bem estreitos: etiquetas um pouco menores */
-  @media (max-width: 380px) {
-    .etiqueta { gap: 6px; padding: 5px 9px 5px 5px; border-radius: 10px; }
-    .etiqueta .bolinha { width: 22px; height: 22px; }
-    .etiqueta .bolinha svg { width: 13px; height: 13px; }
-    .etiqueta strong { font-size: 12px; }
-    .etiqueta small { font-size: 9.5px; }
-  }
+  h1{font:400 clamp(36px,10vw,46px)/1 "Instrument Serif",serif;letter-spacing:-.01em}
+  h1 em{color:var(--rosa-cl)}
+  .cargo{margin:10px 0 4px;font-weight:800;font-size:15.5px}
+  .frase{color:rgba(255,255,255,.75);font-size:14.5px;margin-bottom:24px}
+  .frase em{font-style:normal;color:var(--rosa-cl);font-weight:700}
 
+  .botoes{display:grid;gap:12px}
+  .botao{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:18px;text-decoration:none;text-align:left;transition:transform .2s,filter .2s,background .2s}
+  .botao .txt{flex:1;min-width:0}
+  .botao b{display:block;font-size:15px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+  .botao small{display:block;font-size:12.5px;margin-top:3px;opacity:.85}
+  .botao .seta{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .2s}
+  .botao svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .botao:hover{transform:translateY(-2px)}
+  .botao:hover .seta{transform:rotate(45deg)}
+  .botao.principal{background:var(--grad);color:#fff;box-shadow:0 18px 34px -18px rgba(222,63,128,.9)}
+  .botao.principal .seta{background:rgba(255,255,255,.22)}
+  .botao.segundo{background:var(--papel);color:var(--vinho)}
+  .botao.segundo .seta{background:var(--vinho);color:#fff}
+  .botao.terceiro{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+  .botao.terceiro .seta{background:rgba(255,255,255,.12)}
+  .botao.em-breve{cursor:default}
+  .selo{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.15);font-size:10.5px;font-weight:800;letter-spacing:.08em}
 
-  /* estrelinhas em volta do crachá */
-  .estrela-solta { position: absolute; pointer-events: none; animation: girar 20s linear infinite; }
-  /* e1: rosa, em cima à esquerda (para não ficar azul embaixo da estrela azul da barra)
-     e2: azul, à direita, no espaço vazio abaixo da etiqueta "Criadora" */
-  .estrela-solta.e1 { width: 30px; top: 100px; left: 9%; color: #F6BFD6; }
-  .estrela-solta.e2 { width: 26px; top: calc(var(--h-cartao) + 80px); right: 9%; color: var(--estrela); animation-direction: reverse; animation-duration: 26s; }
-  .estrela-solta.e3 { width: 16px; top: 104px; right: 20%; color: var(--estrela); animation-duration: 32s; }
-  .corpo { --h-cartao: calc(min(172px, 46vw) * 1.498); }
-  @media (max-width: 359px) {
-    .estrela-solta.e1 { width: 22px; top: 92px; left: 5%; }
-    .estrela-solta.e3 { right: 6%; }
-  }
-  @keyframes girar { to { transform: rotate(360deg); } }
+  .redes{display:flex;justify-content:center;gap:12px;margin-top:26px;list-style:none}
+  .redes a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);transition:transform .2s,background .2s,color .2s}
+  .redes a:hover{transform:translateY(-2px);background:var(--rosa-cl);color:var(--vinho)}
+  .redes svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rodape{margin-top:24px;font-size:12px;color:rgba(255,255,255,.55)}
+  .rodape a{color:inherit}
 
-  /* ===== TEXTO ===== */
-  .balao {
-    position: relative; display: inline-block; margin: 24px auto 14px; padding: 12px 22px; border-radius: 999px;
-    background: var(--branco); border: 1px solid rgba(43, 43, 43, .08); box-shadow: 0 16px 30px -22px rgba(199, 45, 103, .55);
-  }
-  .balao::before { /* biquinho do balão apontando para o crachá */
-    content: ""; position: absolute; left: 50%; top: -8px; width: 16px; height: 16px; margin-left: -8px; transform: rotate(45deg);
-    background: var(--branco); border-left: 1px solid rgba(43, 43, 43, .08); border-top: 1px solid rgba(43, 43, 43, .08); border-radius: 3px 0 0 0;
-  }
-  h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(24px, 7vw, 30px); line-height: 1.05; letter-spacing: -.03em; margin: 0; }
-  h1 em { font-style: normal; background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .cargo { margin: 0 0 6px; font-family: var(--serif); font-weight: 800; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
-  /* frase sempre em uma linha só: a letra diminui um pouco nos celulares estreitos */
-  .frase { margin: 0 auto 20px; white-space: nowrap; color: var(--tinta-suave); font-size: clamp(11px, 3.5vw, 15px); letter-spacing: -.005em; }
-  .frase em { font-style: normal; font-weight: 600; color: var(--rosa); }
-
-  /* ===== BOTÕES ===== */
-  .botoes { display: grid; gap: 12px; }
-  .botao {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 19px 22px; border-radius: 12px;
-    font: 800 15px/1.2 var(--serif); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; text-align: left;
-    transition: transform .2s, box-shadow .2s, filter .2s;
-  }
-  .botao svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .botao.principal { background: var(--degrade); color: #FFF8FB; box-shadow: 0 18px 30px -18px rgba(199, 45, 103, .8); }
-  .botao.principal:hover, .botao.principal:focus-visible { transform: translateY(-2px); filter: brightness(1.06); }
-  .botao.principal:hover svg { transform: translate(2px, -2px); }
-  .botao.principal svg { transition: transform .2s; }
-  .botao.segundo { background: var(--azul-claro); color: var(--tinta); }
-  a.botao.segundo:hover, a.botao.segundo:focus-visible { transform: translateY(-2px); background: #B7CCF6; }
-  .botao.em-breve { cursor: default; }
-  .selo { flex-shrink: 0; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .7); font: 700 11px var(--sans); letter-spacing: .08em; color: var(--tinta-suave); }
-
-  .redes { display: flex; justify-content: center; gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
-  .redes a {
-    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: var(--tinta);
-    background: var(--branco); border: 1px solid rgba(43, 43, 43, .12); transition: transform .2s, border-color .2s, color .2s;
-  }
-  .redes a:hover, .redes a:focus-visible { transform: translateY(-2px); border-color: var(--rosa-claro); color: var(--rosa); }
-  .redes svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-  .rodape { margin: 22px 0 0; font-size: 12px; color: var(--tinta-suave); }
-  .rodape a { color: inherit; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  .entra{opacity:0;transform:translateY(16px);animation:entra .7s ease forwards}
+  @keyframes entra{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flut,.entra{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-  <main class="janela">
-    <div class="barra">
-      <svg class="estrela" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
-      <span class="barra-nome" id="barra-nome"></span>
+  <div class="luz" id="luz" aria-hidden="true"></div>
+  <main>
+    <div class="topo entra">
+      <a class="marca" href="https://luanaguimaraes.com.br/">Luana <em>Guimarães</em></a>
       <button class="idioma" id="idioma" type="button"></button>
     </div>
 
-    <div class="corpo">
-      <svg class="estrela estrela-solta e1" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
-      <svg class="estrela estrela-solta e2" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
-      <svg class="estrela estrela-solta e3" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
-
-      <div class="cracha-area">
-        <ul class="etiquetas" id="etiquetas"></ul>
-        <div class="cracha-entrada esperando" id="cracha-entrada">
-          <div class="cracha" id="cracha">
-            <div class="cracha-cordao" aria-hidden="true"></div>
-            <div class="cracha-cartao" id="cracha-cartao">
-              <span class="cracha-frente" id="cracha-frente" role="img"></span>
-              <span class="cracha-gancho" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="balao"><h1 id="titulo"></h1></div>
-      <p class="cargo" id="cargo"></p>
-      <p class="frase" id="frase"></p>
-
-      <div class="botoes" id="botoes"></div>
-      <ul class="redes" id="redes"></ul>
-
-      <p class="rodape"><a href="https://luanaguimaraes.com.br/">luanaguimaraes.com.br</a></p>
+    <div class="foto-area entra" style="animation-delay:.1s">
+      <span class="fundo" aria-hidden="true"></span>
+      <div class="foto"><img src="luana.jpg" alt="" id="foto"></div>
+      <div id="etiquetas"></div>
     </div>
+
+    <h1 class="entra" style="animation-delay:.2s" id="titulo"></h1>
+    <p class="cargo entra" style="animation-delay:.25s" id="cargo"></p>
+    <p class="frase entra" style="animation-delay:.3s" id="frase"></p>
+
+    <div class="botoes entra" style="animation-delay:.35s" id="botoes"></div>
+    <ul class="redes entra" style="animation-delay:.45s" id="redes"></ul>
+
+    <p class="rodape"><a href="https://luanaguimaraes.com.br/">luanaguimaraes.com.br</a></p>
   </main>
 
 <script>
@@ -221,40 +137,40 @@
      LINK NA BIO
      Tudo o que aparece escrito está nas listas abaixo, em português
      e em inglês. Para mexer num botão, mexa só em BOTOES ou REDES.
-
-     QUANDO O SITE DA EMPRESA FICAR PRONTO: no segundo botão, troque
-     url: "" pelo endereço (ex: url: "https://empresa.luanaguimaraes.com.br/")
-     e troque o nome. O selo "em breve" some sozinho.
      ========================================================== */
   const TEXTOS = {
     pt: {
-      barra: "link-na-bio", botao: "EN", botaoNome: "Read in English",
+      botao: "EN", botaoNome: "Read in English",
       titulo: 'Oi, eu sou a <em>Luana!</em>',
-      cargo: "Criadora UGC & designer de portfólios UGC",
+      cargo: "Criadora UGC & designer de portfólios",
       frase: "Vídeos <em>autênticos e estratégicos</em> para marcas.",
       emBreve: "em breve",
-      fotoAlt: "Luana Guimarães com o crachá de Criadora UGC e Designer"
+      fotoAlt: "Luana Guimarães, criadora UGC e designer"
     },
     en: {
-      barra: "link-in-bio", botao: "PT", botaoNome: "Ler em português",
+      botao: "PT", botaoNome: "Ler em português",
       titulo: 'Hi, I\'m <em>Luana!</em>',
-      cargo: "UGC creator & UGC portfolio designer",
+      cargo: "UGC creator & portfolio designer",
       frase: "<em>Authentic, strategic</em> videos for brands.",
       emBreve: "soon",
-      fotoAlt: "Luana Guimarães wearing her UGC Creator and Designer badge"
+      fotoAlt: "Luana Guimarães, UGC creator and designer"
     }
   };
 
-  // etiquetas que aparecem em volta do crachá (a primeira fica em cima à esquerda, depois direita, depois esquerda)
+  // cartões que flutuam em volta da foto
   const ETIQUETAS = [
-    { titulo: "Formada", titulo_en: "Degree", detalhe: "em marketing", detalhe_en: "in marketing" },
-    { titulo: "Criadora", titulo_en: "Creator", detalhe: "de conteúdo UGC", detalhe_en: "of UGC content" },
-    { titulo: "Designer", titulo_en: "Designer", detalhe: "de portfólios UGC", detalhe_en: "of UGC portfolios" }
+    { icone: "✦", titulo: "Formada", titulo_en: "Degree", detalhe: "em marketing", detalhe_en: "in marketing" },
+    { icone: "▶", titulo: "Criadora", titulo_en: "Creator", detalhe: "de conteúdo UGC", detalhe_en: "of UGC content" },
+    { icone: "✓", titulo: "Designer", titulo_en: "Designer", detalhe: "de portfólios", detalhe_en: "of portfolios" }
   ];
 
   const BOTOES = [
-    { tipo: "principal", url: "https://luanaguimaraes.com.br/", texto: "Meu portfólio UGC", texto_en: "My UGC portfolio" },
-    { tipo: "segundo", url: "https://portfoliopersonalizado.luanaguimaraes.com.br/", texto: "Portfólio para creators", texto_en: "Portfolios for creators" }
+    { tipo: "principal", url: "https://luanaguimaraes.com.br/",
+      texto: "Meu portfólio UGC", texto_en: "My UGC portfolio",
+      sub: "Meus vídeos e marcas parceiras", sub_en: "My videos and partner brands" },
+    { tipo: "segundo", url: "https://portfoliopersonalizado.luanaguimaraes.com.br/",
+      texto: "Portfólio personalizado", texto_en: "Custom portfolio",
+      sub: "T4 Creators · portfólio, e-book, carrossel", sub_en: "T4 Creators · portfolio, e-book, carousel" }
   ];
 
   const REDES = [
@@ -266,39 +182,22 @@
 
   const $ = (s) => document.querySelector(s);
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-
-  // mesma estrela do portfólio
-  function caminhoEstrela() {
-    const externos = [50, 41, 47, 38, 49, 43], desvio = [0, 6, -4, 5, -6, 3], interno = 15;
-    let d = "";
-    for (let i = 0; i < 6; i++) {
-      const a = (-90 + i * 60 + desvio[i]) * Math.PI / 180, b = (-60 + i * 60) * Math.PI / 180;
-      d += (i ? "L" : "M") + (50 + externos[i] * Math.cos(a)).toFixed(1) + " " + (50 + externos[i] * Math.sin(a)).toFixed(1);
-      d += "L" + (50 + interno * Math.cos(b)).toFixed(1) + " " + (50 + interno * Math.sin(b)).toFixed(1);
-    }
-    return d + "Z";
-  }
-  const forma = caminhoEstrela();
-  document.querySelectorAll("svg.estrela path").forEach((p) => p.setAttribute("d", forma));
+  const SETA = '<span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
 
   function desenhar(lingua) {
     const en = lingua === "en", t = TEXTOS[lingua];
     document.documentElement.lang = en ? "en" : "pt-BR";
-    $("#barra-nome").textContent = t.barra;
     $("#idioma").textContent = t.botao; $("#idioma").setAttribute("aria-label", t.botaoNome);
     $("#titulo").innerHTML = t.titulo;
     $("#cargo").textContent = t.cargo;
     $("#frase").innerHTML = t.frase;
-    $("#cracha-frente").setAttribute("aria-label", t.fotoAlt);
-    $("#etiquetas").innerHTML = ETIQUETAS.map((e, i) => `<li class="etiqueta e${i + 1}">
-      <span class="bolinha" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="${forma}"/></svg></span>
-      <span><strong>${esc(en ? e.titulo_en : e.titulo)}</strong><small>${esc(en ? e.detalhe_en : e.detalhe)}</small></span></li>`).join("");
+    $("#foto").alt = t.fotoAlt;
+    $("#etiquetas").innerHTML = ETIQUETAS.map((e, i) => `<div class="flut f${i + 1}"><i aria-hidden="true">${e.icone}</i>
+      <span><b>${esc(en ? e.titulo_en : e.titulo)}</b><small>${esc(en ? e.detalhe_en : e.detalhe)}</small></span></div>`).join("");
     $("#botoes").innerHTML = BOTOES.map((b) => {
-      const texto = esc(en ? b.texto_en : b.texto);
-      if (!b.url) return `<span class="botao ${b.tipo} em-breve" aria-disabled="true">${texto}<span class="selo">${esc(t.emBreve)}</span></span>`;
-      return `<a class="botao ${b.tipo}" href="${esc(b.url)}">${texto}${SETA}</a>`;
+      const txt = `<span class="txt"><b>${esc(en ? b.texto_en : b.texto)}</b><small>${esc(en ? b.sub_en : b.sub)}</small></span>`;
+      if (!b.url) return `<span class="botao ${b.tipo} em-breve" aria-disabled="true">${txt}<span class="selo">${esc(t.emBreve)}</span></span>`;
+      return `<a class="botao ${b.tipo}" href="${esc(b.url)}">${txt}${SETA}</a>`;
     }).join("");
     $("#redes").innerHTML = REDES.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.nome)}" title="${esc(r.nome)}">
       <svg viewBox="0 0 24 24" aria-hidden="true">${r.icone}</svg></a></li>`).join("");
@@ -313,48 +212,11 @@
     desenhar(lingua);
   });
 
-  /* ===== CRACHÁ: cai balançando ao abrir e balança com o mouse em cima ===== */
-  const cracha = $("#cracha");
-  let balancoAmp = 0, balancoAlvo = 0, balancoFase = 0, balancoTempo = 0, balancando = false;
-  function balancar(agora) {
-    const dt = Math.min((agora - balancoTempo) / 1000, 0.05);
-    balancoTempo = agora;
-    balancoAmp += (balancoAlvo - balancoAmp) * Math.min(dt * (balancoAlvo > balancoAmp ? 1.4 : 1.5), 1);
-    balancoFase += dt * (2 * Math.PI / 2.8);
-    if (balancoAlvo === 0 && balancoAmp < 0.02) { cracha.style.transform = ""; balancoAmp = 0; balancando = false; return; }
-    cracha.style.transform = `rotate(${(balancoAmp * Math.sin(balancoFase)).toFixed(3)}deg)`;
-    requestAnimationFrame(balancar);
-  }
-  cracha.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse" || reduzirMovimento) return;
-    balancoAlvo = 6;
-    if (!balancando) { balancando = true; balancoFase = 0; balancoTempo = performance.now(); requestAnimationFrame(balancar); }
-  });
-  cracha.addEventListener("pointerleave", () => { balancoAlvo = 0; });
-
-  // entrada: cai do alto e vai balançando até parar
-  (function entrada() {
-    const caixa = $("#cracha-entrada");
-    if (reduzirMovimento) { caixa.classList.remove("esperando"); return; }
-    let comecou = false;
-    const comecar = () => {
-      if (comecou) return; comecou = true;
-      const altura = caixa.getBoundingClientRect().bottom + 40;
-      caixa.classList.remove("esperando");
-      const inicio = performance.now();
-      const quadro = (agora) => {
-        const t = (agora - inicio) / 1000;
-        const y = -altura * Math.pow(1 - Math.min(t / 0.9, 1), 3);
-        const giro = 20 * Math.exp(-t / 1.1) * Math.cos(2 * Math.PI * t / 1.4); // balanço que vai diminuindo
-        caixa.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${giro.toFixed(2)}deg)`;
-        if (t < 5) requestAnimationFrame(quadro); else caixa.style.transform = "";
-      };
-      requestAnimationFrame(quadro);
-    };
-    const foto = new Image(); foto.src = "../cracha.webp?v=4";
-    (foto.decode ? foto.decode() : Promise.resolve()).then(comecar, comecar);
-    setTimeout(comecar, 1500); // se a foto demorar, começa assim mesmo
-  })();
+  // luz que acompanha o mouse ou o dedo
+  const luz = $("#luz");
+  const mexe = (x, y) => { luz.style.setProperty("--x", x + "px"); luz.style.setProperty("--y", y + "px"); };
+  addEventListener("pointermove", (e) => mexe(e.clientX, e.clientY), { passive: true });
+  addEventListener("touchmove", (e) => mexe(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
 </script>
 </body>
 </html>

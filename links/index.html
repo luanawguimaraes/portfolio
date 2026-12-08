@@ -48,6 +48,16 @@
   :focus-visible{outline:3px solid var(--rosa-cl);outline-offset:3px;border-radius:8px}
   main{position:relative;z-index:1;width:100%;max-width:440px;text-align:center}
 
+  /* faixa do e-book no topo */
+  .aviso{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:11px 12px 11px 14px;border-radius:16px;text-decoration:none;text-align:left;
+    background:var(--rosa-cl);color:var(--vinho);box-shadow:0 16px 30px -18px rgba(0,0,0,.6);transition:transform .2s}
+  .aviso:hover{transform:translateY(-2px)}
+  .aviso .tag{flex:none;background:var(--vinho);color:#fff;border-radius:8px;padding:3px 8px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+  .aviso .tx{flex:1;min-width:0;font-size:13px;line-height:1.3}
+  .aviso .tx b{display:block;font-size:13.5px;font-weight:900}
+  .aviso .tx u{text-decoration:none;font-weight:800;color:var(--rosa-esc)}
+  .aviso .seta{flex:none;width:30px;height:30px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center}
+  .aviso svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
   .marca{font:400 22px/1 "Instrument Serif",serif;letter-spacing:-.01em;color:#fff;text-decoration:none}
   .marca em{color:var(--rosa-cl)}
@@ -112,6 +122,7 @@
 <body>
   <div class="luz" id="luz" aria-hidden="true"></div>
   <main>
+    <a class="aviso entra" id="aviso" href="https://guiaugc.luanaguimaraes.com.br/vendas/"></a>
     <div class="topo entra">
       <a class="marca" href="https://luanaguimaraes.com.br/">Luana <em>Guimarães</em></a>
       <button class="idioma" id="idioma" type="button"></button>
@@ -146,6 +157,7 @@
       cargo: "Criadora UGC & designer de portfólios",
       frase: "Vídeos <em>autênticos e estratégicos</em> para marcas.",
       emBreve: "em breve",
+      aviso: '<span class="tag">E-book</span><span class="tx"><b>Criadora UGC iniciante?</b>Não sabe por onde começar? <u>Veja os primeiros passos no meu guia</u></span>',
       fotoAlt: "Luana Guimarães, criadora UGC e designer"
     },
     en: {
@@ -154,6 +166,7 @@
       cargo: "UGC creator & portfolio designer",
       frase: "<em>Authentic, strategic</em> videos for brands.",
       emBreve: "soon",
+      aviso: '<span class="tag">E-book</span><span class="tx"><b>New to UGC?</b>Not sure where to start? <u>See the first steps in my guide (PT)</u></span>',
       fotoAlt: "Luana Guimarães, UGC creator and designer"
     }
   };
@@ -189,6 +202,7 @@
     const en = lingua === "en", t = TEXTOS[lingua];
     document.documentElement.lang = en ? "en" : "pt-BR";
     $("#idioma").textContent = t.botao; $("#idioma").setAttribute("aria-label", t.botaoNome);
+    $("#aviso").innerHTML = t.aviso + SETA;
     $("#titulo").innerHTML = t.titulo;
     $("#cargo").textContent = t.cargo;
     $("#frase").innerHTML = t.frase;

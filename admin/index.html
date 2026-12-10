@@ -71,6 +71,7 @@
   .barra { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; min-width: 0; }
   .barra i { display: block; width: 100%; max-width: 26px; background: var(--rosa-claro); border-radius: 5px 5px 2px 2px; min-height: 2px; }
   .barra.hoje i { background: var(--rosa); }
+    .barra { cursor: pointer; } .barra:hover i { background: var(--rosa); } .barra.escolhida i { background: var(--azul-forte); } .barra:focus-visible { outline: 2px solid var(--azul-forte); outline-offset: 2px; }
   .barra b { font-size: 10.5px; font-weight: 600; color: var(--suave); }
   .barra span { font-size: 10px; color: var(--apagado); white-space: nowrap; }
   .origens { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -271,8 +272,9 @@
       <div class="faixa-numeros" id="portfolio-numeros"></div>
       <div class="duas">
         <div class="caixa"><h2>Visitas nos últimos 14 dias</h2><div id="grafico"></div></div>
-        <div class="caixa"><h2>Por onde as pessoas chegaram</h2><div id="origens"></div></div>
+        <div class="caixa"><h2 id="titulo-origens">Por onde as pessoas chegaram</h2><div id="origens"></div></div>
       </div>
+      <div class="caixa"><h2 id="titulo-vistos">Vídeos mais vistos</h2><div id="vistos"></div></div>
       <div class="ferramentas">
         <strong style="font-size:13px">Meus vídeos</strong>
         <span class="espaco"></span>

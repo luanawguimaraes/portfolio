@@ -50,7 +50,8 @@ const SITUACOES = [["lead", "Lead"], ["conversando", "Conversando"], ["cliente",
 const STATUS = ["Briefing", "Roteiro", "Aprovação Roteiro", "Gravação", "Edição", "Aprovado", "Entregue"];
 const TIPOS_CAL = [["gravar", "Gravar"], ["editar", "Editar"], ["postar", "Postar"]];
 
-const dados = { videos: [], marcas: [], calendario: [], campanhas: [], marcados: {}, visitas: [] };
+let diaEscolhido = null; // dia clicado no gráfico (AAAA-MM-DD); null = todos os 14 dias
+const dados = { videosVistos: [], videos: [], marcas: [], calendario: [], campanhas: [], marcados: {}, visitas: [] };
 
 /* ---------- avisos e consultas seguras ---------- */
 const avisados = new Set();
@@ -154,7 +155,7 @@ async function carregarTudo() {
     ler("visitas", (t) => t.select("data, pagina, origem").gte("data", desde.toISOString()).limit(20000))
   ]);
   dados.videos = videos || []; dados.marcas = marcas || []; dados.calendario = cal || []; dados.campanhas = camp || [];
-  dados.visitas = vis || [];
+  dados.visitas = (vis || []).filter((v) => !String(v.pagina).startsWith("video:")); dados.videosVistos = (vis || []).filter((v) => String(v.pagina).startsWith("video:"));
   dados.marcados = {}; (marc || []).forEach((m) => { if (m.marcado) dados.marcados[m.chave] = true; });
   seguro("Portfólio", desenharPortfolio);
   seguro("Marcas", desenharMarcas);
@@ -254,14 +255,33 @@ function desenharPortfolio() {
   $("#grafico").innerHTML = maior === 0
     ? '<p class="vazio">Quando as pessoas começarem a visitar o seu portfólio, aqui aparece uma barra por dia com o número de visitas dos últimos 14 dias.<br><br><b>As suas próprias visitas não contam:</b> neste navegador você está logada, então o site entende que é você e não registra. Para testar, abra o portfólio numa aba anônima ou no celular.</p>'
     : `<div class="grafico">${dias.map((d) => { const n = porDia[d] || 0; const [, m, dd] = d.split("-");
-        return `<div class="barra${d === hoje ? " hoje" : ""}" title="${n} visita${n === 1 ? "" : "s"} em ${dataBR(d)}"><b>${n || ""}</b><i style="height:${Math.round((n / maior) * 100)}%"></i><span>${dd}/${m}</span></div>`; }).join("")}</div>`;
+        return `<div class="barra${d === hoje ? " hoje" : ""}${d === diaEscolhido ? " escolhida" : ""}" data-dia="${d}" role="button" tabindex="0" title="${n} visita${n === 1 ? "" : "s"} em ${dataBR(d)}. Clique para ver de onde vieram e que vídeos foram vistos."><b>${n || ""}</b><i style="height:${Math.round((n / maior) * 100)}%"></i><span>${dd}/${m}</span></div>`; }).join("")}</div>`;
 
-  const origens = contar(visitas, "origem");
-  const total = visitas.length;
+  document.querySelectorAll("#grafico .barra").forEach((b) => {
+    const escolher = () => { diaEscolhido = diaEscolhido === b.dataset.dia ? null : b.dataset.dia; desenharPortfolio(); };
+    b.addEventListener("click", escolher);
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolher(); } });
+  });
+
+  // origens e vídeos vistos: de todos os 14 dias, ou só do dia clicado no gráfico
+  const doDia = (v) => !diaEscolhido || isoDia(new Date(v.data)) === diaEscolhido;
+  const visDia = visitas.filter(doDia), assistidos = dados.videosVistos.filter(doDia);
+  const quando = diaEscolhido ? `em ${dataBR(diaEscolhido)}` : "nos últimos 14 dias";
+  const limpar = diaEscolhido ? ' <button class="botao" id="ver-todos" style="margin-left:8px;padding:2px 10px;font-size:11.5px">Ver os 14 dias</button>' : "";
+  $("#titulo-origens").innerHTML = `Por onde as pessoas chegaram <small style="font-weight:400;color:var(--suave)">${quando}: ${visDia.length} visita${visDia.length === 1 ? "" : "s"}</small>${limpar}`;
+  $("#titulo-vistos").innerHTML = `Vídeos mais vistos <small style="font-weight:400;color:var(--suave)">${quando}: ${assistidos.length} play${assistidos.length === 1 ? "" : "s"}</small>`;
+  const bt = $("#ver-todos"); if (bt) bt.addEventListener("click", () => { diaEscolhido = null; desenharPortfolio(); });
+
+  const origens = contar(visDia, "origem");
+  const total = visDia.length;
   $("#origens").innerHTML = total === 0
-    ? '<p class="vazio">Aqui vai aparecer de onde as pessoas chegam no seu portfólio: Instagram, Google, WhatsApp, link direto e outros.</p>'
+    ? `<p class="vazio">${diaEscolhido ? "Nenhuma visita registrada nesse dia." : "Aqui vai aparecer de onde as pessoas chegam no seu portfólio: Instagram, Google, WhatsApp, link direto e outros."}</p>`
     : `<ul class="origens">${origens.map(([o, n]) => `<li><span>${esc(o)}</span><b>${n}</b><span class="trilho"><i style="width:${Math.round((n / total) * 100)}%"></i></span></li>`).join("")}</ul>`;
 
+  const vistos = contar(assistidos.map((v) => ({ nome: String(v.pagina).slice(6) })), "nome");
+  $("#vistos").innerHTML = vistos.length === 0
+    ? `<p class="vazio">${dados.videosVistos.length === 0 && !diaEscolhido ? "Ainda sem plays. O site começou a contar quando alguém aperta o play em um vídeo; o que aconteceu antes não foi registrado." : "Nenhum vídeo foi tocado nesse período."}</p>`
+    : `<ul class="origens">${vistos.map(([o, n]) => `<li><span>${esc(o)}</span><b>${n}</b><span class="trilho"><i style="width:${Math.round((n / assistidos.length) * 100)}%"></i></span></li>`).join("")}</ul>`;
   desenharVideos();
 }
 function desenharVideos() {

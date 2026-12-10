@@ -49,6 +49,16 @@
     }
   } catch (_) { /* navegador sem armazenamento: não registra, e o site segue normal */ }
 
+  // 4. vídeo assistido: vira uma linha em "visitas" com pagina "video:Nome" (mesmas regras: não conta teste nem a Luana logada)
+  window.registrarVideo = function (nome) {
+    try {
+      const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      const logada = Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
+      if (!db || local || logada || !nome) return;
+      db.from("visitas").insert({ pagina: ("video:" + String(nome).trim()).slice(0, 300), origem: deOndeVeio() }).then(() => {}, () => {});
+    } catch (_) { /* sem armazenamento: não registra */ }
+  };
+
   function deOndeVeio() {
     const p = new URLSearchParams(location.search);
     const utm = (p.get("utm_source") || p.get("ref") || "").toLowerCase();

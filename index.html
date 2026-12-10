@@ -1976,6 +1976,7 @@
     pararVideoGaleria();
     caixa.classList.add("tocando");
     caixa.innerHTML = iframeYouTube(d.id, ui().videoDe(d.marca));
+    if (window.registrarVideo) window.registrarVideo(d.marca);
     tirarLegendas(caixa.querySelector("iframe"));
     videoTocando = k;
     caixa.querySelector("iframe").focus({ preventScroll: true });
@@ -2412,6 +2413,7 @@
     pararVideo();
     caixa.classList.add("tocando");
     videoGaleria = caixa;
+    if (window.registrarVideo) window.registrarVideo(v.marca || v.titulo);
     const previa = caixa.querySelector("iframe.previa");
     if (previa) {
       // a prévia já está rodando: só liga o som e deixa o vídeo clicável, sem recomeçar
